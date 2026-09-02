@@ -1,0 +1,15 @@
+# Не тащим в HF лишнее (потенциально секреты/тяжёлые артефакты)
+.env
+.gitignore
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+.DS_Store
+smoke_test.py
+live_probe.py
+live_llm.py
+live_final.py
+diag_*.py
+Dockerfile.md

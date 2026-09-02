@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+backend/.env
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+frontend/.env.local
+*.tsbuildinfo
+
+# Портфолио: prompts/ в Git НЕ идёт (по методике)
+prompts/
+
+# Тяжёлые локальные ресурсы (не для репозитория)
+.hfcache/
+tools/
+
+# Артефакты локальных прогонов
+backend/rag_live.json
+backend/final_test.txt
+*.bak
+
+# Прочее
+*.log
+.DS_Store

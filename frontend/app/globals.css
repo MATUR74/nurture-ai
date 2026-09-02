@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-canvas: #efe2ca;
+  --c-surface: #fdf9f0;
+  --c-ink: #4a3b2e;
+  --c-ink-soft: #8a7a66;
+  --c-accent: #c4643a;
+  --c-accent-soft: #f6e5d8;
+  --c-calm: #8fa98f;
+  --c-calm-soft: #edf1e4;
+}
+
+/* Режим «stressed» — шалфейно-травяной успокаивающий акцент */
+body.mood-stressed {
+  --c-accent: #8fa98f;
+  --c-accent-soft: #edf1e4;
+  --c-calm: #c4643a;
+  --c-calm-soft: #f6e5d8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background: var(--c-canvas);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Видимый фокус для доступности */
+:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Скелетон-заглушка с «шиммером» (используется при транскрипции и загрузке раунда) */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(196, 100, 58, 0.08) 25%,
+    rgba(196, 100, 58, 0.16) 37%,
+    rgba(196, 100, 58, 0.08) 63%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 8px;
+}
+
+/* Верхняя полоса загрузки (top progress strip) */
+.top-progress-strip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+.top-progress-strip > span {
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: var(--c-accent);
+  animation: strip 1.2s ease-in-out infinite;
+  border-radius: 0 2px 2px 0;
+}
+
+/* Плавное появление карточек при переходе между раундами */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+.fade-slide {
+  animation: fadeSlideIn 0.45s ease-out both;
+}
+
+/* Дыхательный/пульсирующий виджет — смыслообразующая анимация.
+   Фон и анимация заданы чистым CSS (Tailwind-модификаторы /25 не работают
+   с цветами на var()), поэтому пульсация гарантирована у всех. */
+@keyframes breatheCore {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.22); opacity: 1; }
+}
+@keyframes breatheRingAnim {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.35); opacity: 1; }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.3); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.22); }
+  60% { transform: scale(1); }
+}
+.breathe-core {
+  background-color: rgba(196, 100, 58, 0.45);
+  animation: breatheCore 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.breathe-ring {
+  background-color: rgba(196, 100, 58, 0.22);
+  animation: breatheRingAnim 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.breathe-heart {
+  display: inline-block;
+  animation: heartbeat 1.4s ease-in-out infinite;
+  will-change: transform;
+}
+/* В «спокойном» режиме (SOS-виджет) используем шалфейный цвет */
+.breathe-calm.breathe-core {
+  background-color: rgba(143, 169, 143, 0.45);
+}
+.breathe-calm.breathe-ring {
+  background-color: rgba(143, 169, 143, 0.22);
+}
+
+/* Осознанное исключение из reduced-motion: дыхание/пульс — суть виджета, а не декор */
+@media (prefers-reduced-motion: reduce) {
+  .breathe-core {
+    animation: breatheCore 3s ease-in-out infinite;
+  }
+  .breathe-ring {
+    animation: breatheRingAnim 3s ease-in-out infinite;
+  }
+  .breathe-heart {
+    animation: heartbeat 1.4s ease-in-out infinite;
+  }
+}
