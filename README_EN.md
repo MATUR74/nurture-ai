@@ -5,6 +5,8 @@ transcription, empathetic analysis via DeepSeek (Cloud.ru), a final Markdown rep
 and a therapeutic fairy tale for the child.
 
 > Documents: `SPEC.md` — the single agreed technical specification.
+>
+> ⚠️ NurtureAI is a reflection tool for parents and does not replace consultation with a child psychologist or physician.
 
 ## Stack
 - **Frontend:** Next.js 15 (App Router), React 19, Tailwind. Runs locally.
@@ -17,9 +19,10 @@ and a therapeutic fairy tale for the child.
 ```bash
 cd backend
 python -m venv .venv
-.venv\Scripts\activate           # Windows
+.venv\Scripts\activate           # Windows  |  macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-copy .env.example .env           # fill in CLOUDRU_API_KEY (model; on Windows: Copy-Item)
+copy .env.example .env           # Windows  |  macOS/Linux: cp .env.example .env
+                                    # then fill in CLOUDRU_API_KEY in .env
 uvicorn app.main:app --reload --port 8000
 ```
 
@@ -32,7 +35,8 @@ uvicorn app.main:app --reload --port 8000
 ```bash
 cd frontend
 npm install
-copy .env.local.example .env.local   # NEXT_PUBLIC_API_URL=http://localhost:8000
+copy .env.local.example .env.local  # Windows  |  macOS/Linux: cp .env.local.example .env.local
+                                    # NEXT_PUBLIC_API_URL=http://localhost:8000
 npm run dev
 ```
 
@@ -59,5 +63,6 @@ source corpus is used (to be expanded, see Stage 6 in SPEC).
 ## Tests
 ```bash
 cd backend
-.venv\Scripts\python smoke_test.py   # /api/analyze contract (mocked LLM, no network)
+.venv\Scripts\python smoke_test.py   # Windows  |  macOS/Linux: .venv/bin/python smoke_test.py
+                                    # /api/analyze contract (mocked LLM, no network)
 ```

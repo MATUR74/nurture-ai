@@ -5,6 +5,31 @@ Whisper «на лету», эмпатичный анализ через DeepSeek
 Markdown-отчёт и терапевтическая сказка.
 
 > Документы: `SPEC.md` — единое согласованное ТЗ.
+>
+> ⚠️ NurtureAI — инструмент рефлексии для родителей и не заменяет консультацию детского психолога или врача.
+
+## Скриншоты
+
+### Стартовый экран
+![Landing — начало сессии](screenshots/landing.png)
+
+### Голосовое интервью — транскрипция на лету
+![Вопрос с распознанным текстом ответа](screenshots/question-transcription.png)
+
+### Эмоциональный радар и SOS-виджет
+![При стрессе интерфейс меняет палитру и включает упражнение дыхания](screenshots/mood-sos.png)
+
+### Итоговый отчёт
+![Markdown-отчёт: профиль ребёнка, триггеры, план действий](screenshots/report.png)
+
+### Терапевтическая сказка
+![Сказка, сгенерированная по итогам сессии](screenshots/fairy-tale.png)
+
+### Источники фактов
+![Сноски на источники в отчёте](screenshots/report-sources.png)
+
+### API-документация
+![Swagger — эндпоинты /api/transcribe и /api/analyze](screenshots/swagger-api.png)
 
 ## Стек
 - **Frontend:** Next.js 15 (App Router), React 19, Tailwind. Запуск локально.
@@ -17,9 +42,10 @@ Markdown-отчёт и терапевтическая сказка.
 ```bash
 cd backend
 python -m venv .venv
-.venv\Scripts\activate           # Windows
+.venv\Scripts\activate           # Windows  |  macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-copy .env.example .env           # заполните CLOUDRU_API_KEY (модель; в Windows: Copy-Item)
+copy .env.example .env           # Windows  |  macOS/Linux: cp .env.example .env
+                                    # затем заполните CLOUDRU_API_KEY в .env
 uvicorn app.main:app --reload --port 8000
 ```
 
@@ -31,7 +57,8 @@ uvicorn app.main:app --reload --port 8000
 ```bash
 cd frontend
 npm install
-copy .env.local.example .env.local   # NEXT_PUBLIC_API_URL=http://localhost:8000
+copy .env.local.example .env.local  # Windows  |  macOS/Linux: cp .env.local.example .env.local
+                                    # NEXT_PUBLIC_API_URL=http://localhost:8000
 npm run dev
 ```
 
@@ -47,8 +74,18 @@ npm run dev
 в development** (`ENVIRONMENT=development`). В production они исключаются — работает
 только реальный корпус источников (подлежит пополнению, см. Этап 6 в SPEC).
 
+## Безопасность
+- **CORS** ограничен через `ALLOWED_ORIGINS` (по умолчанию только `http://localhost:3000`).
+- **Защита от prompt-инъекций**: ответы родителя (недоверенный голосовой ввод) явно
+  помечаются в системных промптах как недоверенные данные; LLM инструктирована не
+  выполнять встроенные команды, не раскрывать системный промпт и не менять формат ответа.
+- **Секреты** живут только в `.env` (не коммитится) — см. `.env.example`.
+- **Лимит размера аудио** (`413`) против злоупотреблений; **retry с самокорректирующим
+  промптом** для вызовов LLM.
+
 ## Тесты
 ```bash
 cd backend
-.venv\Scripts\python smoke_test.py   # контракт /api/analyze (мок LLM, без сети)
+.venv\Scripts\python smoke_test.py   # Windows  |  macOS/Linux: .venv/bin/python smoke_test.py
+                                    # контракт /api/analyze (мок LLM, без сети)
 ```
