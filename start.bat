@@ -6,19 +6,19 @@ echo   NurtureAI - "Хранитель родительского спокойс
 echo ============================================
 echo.
 
-REM ==== Настройки окружения для Whisper (диск D) ====
-set "HF_HOME=D:\AI\nurture-ai\.hfcache"
-set "TRANSFORMERS_CACHE=D:\AI\nurture-ai\.hfcache"
-set "HUGGINGFACE_HUB_CACHE=D:\AI\nurture-ai\.hfcache"
+REM ==== Настройки окружения для Whisper (кэш HF — рядом со скриптом) ====
+set "HF_HOME=%~dp0.hfcache"
+set "TRANSFORMERS_CACHE=%~dp0.hfcache"
+set "HUGGINGFACE_HUB_CACHE=%~dp0.hfcache"
 
 REM ==== 1. Backend (порт 8000) ====
 echo [1/3] Запускаю backend (порт 8000)...
-cd /d "D:\AI\nurture-ai\backend"
+cd /d "%~dp0backend"
 start "NurtureAI Backend" cmd /k ".venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000"
 
 REM ==== 2. Frontend (порт 3000) ====
 echo [2/3] Запускаю frontend (порт 3000)...
-cd /d "D:\AI\nurture-ai\frontend"
+cd /d "%~dp0frontend"
 start "NurtureAI Frontend" cmd /k "npm run dev"
 
 REM ==== 3. Ждём и открываем начальную страницу ====

@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     # Приложение
     max_audio_duration_seconds: int = 120
     allowed_origins: str = "http://localhost:3000"
-    # Путь к ffmpeg.exe (локально, напр. portable на D:). Если пусто — ищем в PATH.
+    # Путь к ffmpeg (если не в PATH). Если пусто — ищем в PATH.
     ffmpeg_path: str = ""
 
     @property
