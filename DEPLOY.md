@@ -93,7 +93,7 @@ URL: `https://<username>-nurtureai-backend.hf.space`.
 
 1. **venv** — уже создан в `backend\.venv` (лежит на D через проект).
 2. **Кэш Whisper** — перенаправлен на D через переменные в `backend\.env`
-   (`HF_HOME=D:\AI\nurture-ai\.hfcache`, `TRANSFORMERS_CACHE=...`).
+   (`HF_HOME=<несистемный диск>\nurture-ai\.hfcache`, `TRANSFORMERS_CACHE=...`).
 3. **torch CPU-only** — ставим без CUDA (экономия ~2ГБ).
 
 ### Установка (первые запуски)
@@ -112,7 +112,7 @@ python -m venv .venv
 
 > ✅ **Уже установлено локально:** torch 2.13.0+cpu, transformers 4.47.1, numpy 1.26.4, soundfile, fastapi, uvicorn, openai. Whisper-модель скачана в кэш D (`~930 МБ`). Backend стартует, `/health` → 200.
 
-> 🎧 **ffmpeg** установлен **portable на D** (`D:\AI\nurture-ai\tools\ffmpeg_extract\...\bin\ffmpeg.exe`) и прописан в `FFMPEG_PATH` в `.env`. Приложение само добавляет его папку в PATH при старте (`main.py`), НЕ трогая системный PATH и диск C:.
+> 🎧 **ffmpeg** установлен **portable на несистемный диск** (например, `<несистемный диск>\tools\ffmpeg\bin\ffmpeg.exe`) и прописан в `FFMPEG_PATH` в `.env`. Приложение само добавляет его папку в PATH при старте (`main.py`), НЕ трогая системный PATH и диск C:.
 
 > 🔑 **Проверено:** `/api/analyze` с реальным DeepSeek вернул `ROUND=2, MOOD=stressed, Q_COUNT=3` через запущенный на порту сервер.
 
