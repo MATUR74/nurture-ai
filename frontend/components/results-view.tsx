@@ -8,10 +8,10 @@ interface ResultsViewProps {
   onReset: () => void;
 }
 
-/** Инлайн-разметка: **жирный**, *курсив*; одиночные «звёздочки» убираем. */
+/** Инлайн-разметка: **жирный**, *курсив*, _курсив_; одиночные «звёздочки» убираем. */
 function renderInline(text: string) {
   const parts: ReactNode[] = [];
-  const re = /\*\*([^*]+)\*\*|\*([^*\n]+)\*/g;
+  const re = /\*\*([^*]+)\*\*|\*([^*\n]+)\*|_([^_\n]+)_/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let k = 0;
@@ -26,7 +26,7 @@ function renderInline(text: string) {
     else
       parts.push(
         <em key={`i${k++}`} className="italic">
-          {m[2]}
+          {m[2] ?? m[3]}
         </em>
       );
     last = re.lastIndex;
@@ -40,11 +40,27 @@ function renderMarkdown(md: string) {
   const lines = md.split("\n");
   return lines.map((line, i) => {
     const trimmed = line.trim();
+    if (trimmed === "---" || trimmed === "***")
+      return (
+        <hr key={i} className="my-6 border-0 border-t border-[#e2d3b8]" />
+      );
     if (trimmed.startsWith("### "))
       return (
         <h3 key={i} className="mt-6 mb-2 font-display text-xl font-bold text-ink">
           {renderInline(trimmed.slice(4))}
         </h3>
+      );
+    if (trimmed.startsWith("#### "))
+      return (
+        <h4 key={i} className="mt-5 mb-2 font-display text-base font-bold text-ink">
+          {renderInline(trimmed.slice(5))}
+        </h4>
+      );
+    if (trimmed.startsWith("##### "))
+      return (
+        <h5 key={i} className="mt-4 mb-1 font-display text-sm font-bold text-ink">
+          {renderInline(trimmed.slice(6))}
+        </h5>
       );
     if (trimmed.startsWith("## "))
       return (
