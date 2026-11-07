@@ -1,99 +1,101 @@
-# NurtureAI — Хранитель родительского спокойствия
+**English** | [Русский](README_RU.md)
 
-Хранитель родительского спокойствия: голосовое интервью (3 раунда × 3 вопроса), транскрибация Whisper «на лету», эмпатичный анализ через DeepSeek (Cloud.ru), итоговый Markdown-отчёт и терапевтическая сказка.
+# NurtureAI — Parental Peace Keeper
 
-> Документы: `SPEC.md` — единое согласованное ТЗ.
+Parental peace keeper: a voice interview (3 rounds × 3 questions), on-the-fly Whisper transcription, empathetic analysis via DeepSeek (Cloud.ru), a final Markdown report and a therapeutic fairy tale for the child.
+
+> Documents: `SPEC.md` — the single agreed technical specification.
 >
-> ⚠️ NurtureAI — инструмент рефлексии для родителей и не заменяет консультацию детского психолога или врача.
+> ⚠️ NurtureAI is a reflection tool for parents and does not replace consultation with a child psychologist or physician.
 
-## Скриншоты
+## Screenshots
 
-### Стартовый экран
-![Landing — начало сессии](screenshots/landing.png)
+### Start screen
+![Landing — session start](screenshots/landing.png)
 
-### Голосовое интервью — транскрипция на лету
-![Вопрос с распознанным текстом ответа](screenshots/question-transcription.png)
+### Voice interview — on-the-fly transcription
+![Question with recognized answer text](screenshots/question-transcription.png)
 
-### Хранитель анализирует ответы
-![Между раундами: анализ ответов и подготовка следующих вопросов](screenshots/thinking-state.png)
+### The Keeper is analyzing the answers
+![Between rounds: analyzing answers and preparing next questions](screenshots/thinking-state.png)
 
-### Эмоциональный радар и SOS-виджет
-![При стрессе интерфейс меняет палитру и включает упражнение дыхания](screenshots/mood-sos.png)
+### Emotional radar and SOS widget
+![Under stress the UI changes its palette and starts a breathing exercise](screenshots/mood-sos.png)
 
-### Дыхание в действии
-![Упражнение дыхания: круг ведёт вдох и выдох с обратным отсчётом](screenshots/breathing-exercise.png)
+### Breathing in action
+![Breathing exercise: the circle guides inhale and exhale with a countdown](screenshots/breathing-exercise.png)
 
-### Финал сессии — динамические вопросы
-![Раунд 3: вопросы с учётом всех ответов и кнопка отчёта](screenshots/round3-final.png)
+### Session finale — dynamic questions
+![Round 3: questions based on all previous answers and the report button](screenshots/round3-final.png)
 
-### Итоговый отчёт
-![Markdown-отчёт: профиль ребёнка, триггеры, план действий](screenshots/report.png)
+### Final report
+![Markdown report: child profile, triggers, action plan](screenshots/report.png)
 
-### Анализ с опорой на источники
-![Анализ триггеров со ссылкой на А.С. Макаренко и план действий на неделю](screenshots/report-triggers.png)
+### Analysis grounded in sources
+![Trigger analysis referencing A.S. Makarenko and a weekly action plan](screenshots/report-triggers.png)
 
-### Сказка для ребёнка
-![Терапевтическая сказка на ночь — персонажи отражают ситуацию ребёнка; над ней — указание источника (Макаренко, 1937)](screenshots/fairy-tale.png)
+### A fairy tale for the child
+![Therapeutic bedtime story — characters mirror the child's situation; a source citation (Makarenko, 1937) sits right above](screenshots/fairy-tale.png)
 
-### API-документация
-![Swagger — эндпоинты /api/transcribe и /api/analyze (OpenAPI 3.1)](screenshots/swagger-api.png)
+### API documentation
+![Swagger — /api/transcribe and /api/analyze endpoints (OpenAPI 3.1)](screenshots/swagger-api.png)
 
-## Стек
-- **Frontend:** Next.js 15 (App Router), React 19, Tailwind. Запуск локально.
+## Stack
+- **Frontend:** Next.js 15 (App Router), React 19, Tailwind. Runs locally.
 - **Backend:** FastAPI (Python 3.11+), Whisper, ffmpeg.
-- **LLM:** DeepSeek через Cloud.ru (OpenAI-совместимый API) — `foundation-models.api.cloud.ru/v1`, модель `deepseek-ai/DeepSeek-V4-Flash`.
+- **LLM:** DeepSeek via Cloud.ru (OpenAI-compatible API) — `foundation-models.api.cloud.ru/v1`, model `deepseek-ai/DeepSeek-V4-Flash`.
 
-## Быстрый старт
+## Quick start
 
-### Backend (порт 8000)
+### Backend (port 8000)
 ```bash
 cd backend
 python -m venv .venv
-.venv\Scripts\activate              # Windows  |  macOS/Linux: source .venv/bin/activate
+source .venv/bin/activate         # macOS/Linux  |  Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env              # Windows  |  macOS/Linux: cp .env.example .env
-                                    # затем заполните CLOUDRU_API_KEY в .env
+cp .env.example .env              # macOS/Linux  |  Windows: copy .env.example .env
+                                  # then fill in CLOUDRU_API_KEY in .env
 uvicorn app.main:app --reload --port 8000
 ```
 
-> ⚠️ Для транскрибации нужен **ffmpeg** в PATH (или путь через `FFMPEG_PATH` в `.env`).
-> Без него `/api/transcribe` вернёт ошибку.
-> Для запуска Whisper (тяжёлые ML-библиотеки) см. полные зависимости в `requirements.txt`
-> (torch, transformers). В лёгком smoke-тесте сервер поднимается и без них.
+> ⚠️ **ffmpeg** must be in PATH for transcription (or set `FFMPEG_PATH` in `.env`).
+> Without it `/api/transcribe` will return an error.
+> Running Whisper needs heavy ML dependencies — see `requirements.txt`
+> (torch, transformers). The lightweight smoke test runs without them.
 
-### Frontend (порт 3000)
+### Frontend (port 3000)
 ```bash
 cd frontend
 npm install
-copy .env.local.example .env.local  # Windows  |  macOS/Linux: cp .env.local.example .env.local
-                                    # NEXT_PUBLIC_API_URL=http://localhost:8000
+cp .env.local.example .env.local  # macOS/Linux  |  Windows: copy .env.local.example .env.local
+                                  # NEXT_PUBLIC_API_URL=http://localhost:8000
 npm run dev
 ```
 
-Откройте http://localhost:3000.
+Open http://localhost:3000.
 
-## Эндпоинты
-- `GET /health` — проверка.
-- `POST /api/transcribe` — аудио (webm) → текст (Whisper + ffmpeg).
-- `POST /api/analyze` — история ответов → 3 вопроса или итоговый отчёт (+ сказка, parent_mood).
+## Endpoints
+- `GET /health` — health check.
+- `POST /api/transcribe` — audio (webm) → text (Whisper + ffmpeg).
+- `POST /api/analyze` — answer history → 3 questions or the final report (+ fairy tale, parent_mood).
 
-## База знаний (RAG)
-`backend/data/knowledge_base.json`. Записи с `is_demo: true` загружаются **только
-в development** (`ENVIRONMENT=development`). В production они исключаются — работает
-только реальный корпус источников (подлежит пополнению, см. Этап 6 в SPEC).
+## Knowledge base (RAG)
+`backend/data/knowledge_base.json`. Records with `is_demo: true` are loaded **only
+in development** (`ENVIRONMENT=development`). In production they are excluded —
+only the real corpus of sources works (to be extended, see Stage 6 in SPEC).
 
-## Безопасность
-- **CORS** ограничен через `ALLOWED_ORIGINS` (по умолчанию только `http://localhost:3000`).
-- **Защита от prompt-инъекций**: ответы родителя (недоверенный голосовой ввод) явно
-  помечаются в системных промптах как недоверенные данные; LLM инструктирована не
-  выполнять встроенные команды, не раскрывать системный промпт и не менять формат ответа.
-- **Секреты** живут только в `.env` (не коммитится) — см. `.env.example`.
-- **Лимит размера аудио** (`413`) против злоупотреблений; **retry с самокорректирующим
-  промптом** для вызовов LLM.
+## Security
+- **CORS** restricted via `ALLOWED_ORIGINS` (defaults to `http://localhost:3000` only).
+- **Prompt-injection guard**: parent's answers (untrusted voice input) are explicitly
+  marked as untrusted data in system prompts; the LLM is instructed not to follow
+  embedded commands, not to reveal the system prompt and not to change the response format.
+- **Secrets** live only in `.env` (not committed) — see `.env.example`.
+- **Audio size limit** (`413`) against abuse; **retry with a self-correcting
+  prompt** for LLM calls.
 
-## Тесты
+## Tests
 ```bash
 cd backend
-.venv\Scripts\python smoke_test.py  # Windows  |  macOS/Linux: .venv/bin/python smoke_test.py
-                                    # контракт /api/analyze (мок LLM, без сети)
+.venv/bin/python smoke_test.py    # macOS/Linux  |  Windows: .venv\Scripts\python smoke_test.py
+                                  # /api/analyze contract test (mock LLM, no network)
 ```
