@@ -13,9 +13,6 @@ Parental peace keeper: a voice interview (3 rounds × 3 questions), on-the-fly W
 ### Start screen
 ![Landing — session start](screenshots/landing.png)
 
-### Voice interview — on-the-fly transcription
-![Question with recognized answer text](screenshots/question-transcription.png)
-
 ### The Keeper is analyzing the answers
 ![Between rounds: analyzing answers and preparing next questions](screenshots/thinking-state.png)
 
@@ -25,17 +22,15 @@ Parental peace keeper: a voice interview (3 rounds × 3 questions), on-the-fly W
 ### Breathing in action
 ![Breathing exercise: the circle guides inhale and exhale with a countdown](screenshots/breathing-exercise.png)
 
-### Session finale — dynamic questions
-![Round 3: questions based on all previous answers and the report button](screenshots/round3-final.png)
+### Final report — structure
+The session ends with a Markdown report:
 
-### Final report
-![Markdown report: child profile, triggers, action plan](screenshots/report.png)
+- child profile and situation summary;
+- recurring triggers mapped to the parent's answers;
+- a weekly action plan built from those triggers;
+- a therapeutic bedtime story with cited sources.
 
-### Analysis grounded in sources
-![Trigger analysis referencing A.S. Makarenko and a weekly action plan](screenshots/report-triggers.png)
-
-### A fairy tale for the child
-![Therapeutic bedtime story — characters mirror the child's situation; a source citation (Makarenko, 1937) sits right above](screenshots/fairy-tale.png)
+> Screenshots of a real report are intentionally not published: they contain a parent's personal answers. The app runs locally and the report stays on the user's machine.
 
 ### API documentation
 ![Swagger — /api/transcribe and /api/analyze endpoints (OpenAPI 3.1)](screenshots/swagger-api.png)
@@ -99,3 +94,7 @@ cd backend
 .venv/bin/python smoke_test.py    # macOS/Linux  |  Windows: .venv\Scripts\python smoke_test.py
                                   # /api/analyze contract test (mock LLM, no network)
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
