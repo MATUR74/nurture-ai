@@ -10,6 +10,8 @@ Parental peace keeper: a voice interview (3 rounds × 3 questions), on-the-fly W
 
 ## Screenshots
 
+> Demo screenshots show a fictional scenario. Real sessions stay local and are never published.
+
 ### Start screen
 ![Landing — session start](screenshots/landing.png)
 
@@ -21,6 +23,15 @@ Parental peace keeper: a voice interview (3 rounds × 3 questions), on-the-fly W
 
 ### Breathing in action
 ![Breathing exercise: the circle guides inhale and exhale with a countdown](screenshots/breathing-exercise.png)
+
+### Voice interview — questions built from previous answers
+![Round 3: follow-up questions based on what the parent said earlier, with recognized answers](screenshots/demo-interview.png)
+
+### Final report — profile, triggers and a weekly plan
+![Markdown report: child profile, recurring triggers, strengths and a plan for the week](screenshots/demo-report.png)
+
+### Bedtime story
+![Therapeutic bedtime story about a hedgehog whose tower keeps falling down](screenshots/demo-fairy-tale.png)
 
 ### Final report — structure
 The session ends with a Markdown report:
