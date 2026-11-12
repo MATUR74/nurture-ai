@@ -15,6 +15,9 @@ Parental peace keeper: a voice interview (3 rounds × 3 questions), on-the-fly W
 ### Start screen
 ![Landing — session start](screenshots/landing.png)
 
+### Voice interview in action
+![Voice flow: question → recording → recognized answer → next question](screenshots/demo-voice.gif)
+
 ### The Keeper is analyzing the answers
 ![Between rounds: analyzing answers and preparing next questions](screenshots/thinking-state.png)
 
