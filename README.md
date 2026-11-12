@@ -91,13 +91,41 @@ Open http://localhost:3000.
 ## Knowledge base (RAG)
 `backend/data/knowledge_base.json`. Records with `is_demo: true` are loaded **only
 in development** (`ENVIRONMENT=development`). In production they are excluded —
-only the real corpus of sources works (to be extended, see Stage 6 in SPEC).
+only the real corpus of sources works (to be extended, see Stage 6 in [SPEC.md](SPEC.md)).
+
+## Architecture Decisions
+
+### Why lexical retrieval instead of a vector database?
+
+The knowledge base is a small curated corpus (`backend/data/knowledge_base.json`), not an
+open document dump. That changes the trade-off:
+
+- **Predictable results on a small corpus.** With a few dozen curated fragments and a
+  stable vocabulary, stemming plus `top_k=3` returns what a human would pick. Embeddings
+  add recall that this corpus does not need.
+- **No external dependencies.** No Pinecone/Weaviate, no embedding model, no index to keep
+  in sync with the data. Install the requirements and retrieval works.
+- **No network round-trip.** Retrieval runs in-process — one less component that can fail
+  between the parent's answer and the report.
+- **Deterministic debugging.** The same answer returns the same fragments, so a wrong
+  citation is visible in the retrieval output instead of hidden inside a similarity score.
+
+The cost: this does not scale to thousands of unstructured documents. Past a few hundred
+fragments the decision should be revisited — that is the condition, not a disclaimer.
+
+### Why Whisper runs locally on CPU
+
+A parent's voice is the most sensitive data in this product. Cloud transcription would
+mean sending family conversations to a third party and paying per minute for it. Local
+Whisper keeps the audio on the machine and costs only latency; the trade-off is accuracy
+and speed, which is acceptable for short answers.
 
 ## Security
 - **CORS** restricted via `ALLOWED_ORIGINS` (defaults to `http://localhost:3000` only).
 - **Prompt-injection guard**: parent's answers (untrusted voice input) are explicitly
   marked as untrusted data in system prompts; the LLM is instructed not to follow
   embedded commands, not to reveal the system prompt and not to change the response format.
+  The guard itself is `GUARD_INJECTION` in [`backend/app/llm.py`](backend/app/llm.py).
 - **Secrets** live only in `.env` (not committed) — see `.env.example`.
 - **Audio size limit** (`413`) against abuse; **retry with a self-correcting
   prompt** for LLM calls.
