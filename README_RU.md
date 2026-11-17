@@ -54,6 +54,12 @@
 - **Backend:** FastAPI (Python 3.11+), Whisper, ffmpeg.
 - **LLM:** DeepSeek через Cloud.ru (OpenAI-совместимый API) — `foundation-models.api.cloud.ru/v1`, модель `deepseek-ai/DeepSeek-V4-Flash`.
 
+## Российская инфраструктура
+
+LLM работает на **Cloud.ru Foundation Models** (DeepSeek-V4-Flash), а Whisper — **локально на CPU**: голос родителя не покидает машину. Остальное — Docker + FastAPI + Next.js, запускается на любом VPS; RAG-индекс живёт в процессе, внешней векторной БД нет.
+
+Статус: **спроектировано, не развёрнуто** — LLM-слой уже на российском провайдере. Подробности: [`docs/ru-substitution.md`](https://github.com/MATUR74/ai-agent-infrastructure/blob/master/docs/ru-substitution.md).
+
 ## Быстрый старт
 
 ### Backend (порт 8000)
