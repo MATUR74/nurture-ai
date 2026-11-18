@@ -1,4 +1,4 @@
-name: backend-tests
+﻿name: backend-tests
 
 on:
   push:
@@ -29,9 +29,9 @@ jobs:
         working-directory: backend
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           # тот же интерпретатор, что в backend/Dockerfile
           python-version: "3.11"
