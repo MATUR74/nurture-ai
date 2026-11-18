@@ -2,6 +2,8 @@
 
 # NurtureAI — Parental Peace Keeper
 
+[![backend-tests](https://github.com/MATUR74/nurture-ai/actions/workflows/backend-tests.yml/badge.svg)](https://github.com/MATUR74/nurture-ai/actions/workflows/backend-tests.yml)
+
 Parental peace keeper: a voice interview (3 rounds × 3 questions), on-the-fly Whisper transcription, empathetic analysis via DeepSeek (Cloud.ru), a final Markdown report and a therapeutic fairy tale for the child.
 
 > Documents: `SPEC.md` — the single agreed technical specification.
@@ -76,7 +78,7 @@ uvicorn app.main:app --reload --port 8000
 > ⚠️ **ffmpeg** must be in PATH for transcription (or set `FFMPEG_PATH` in `.env`).
 > Without it `/api/transcribe` will return an error.
 > Running Whisper needs heavy ML dependencies — see `requirements.txt`
-> (torch, transformers). The lightweight smoke test runs without them.
+> (torch, transformers). The test suite runs without them: Whisper is never called.
 
 ### Frontend (port 3000)
 ```bash
@@ -137,11 +139,23 @@ and speed, which is acceptable for short answers.
   prompt** for LLM calls.
 
 ## Tests
+
 ```bash
 cd backend
-.venv/bin/python smoke_test.py    # macOS/Linux  |  Windows: .venv\Scripts\python smoke_test.py
-                                  # /api/analyze contract test (mock LLM, no network)
+pip install -r requirements.txt -r requirements-dev.txt
+pytest
 ```
+
+22 tests, no network and no model download: the LLM is mocked, Whisper is not called.
+
+- `/api/analyze` — both branches (questions / final report), mood normalisation,
+  RAG context actually reaching the LLM, `422` on an invalid round, `502` on an LLM failure.
+- `/api/transcribe` — guards before the model is touched: `400` on empty audio, `413` over the limit.
+- `openapi.json` and `/health` — contract stays in place.
+- RAG layer — topic extraction, lexical search, and the production gating of demo fragments.
+
+CI runs the same suite on every push that touches `backend/`:
+[`.github/workflows/backend-tests.yml`](.github/workflows/backend-tests.yml).
 
 ## License
 

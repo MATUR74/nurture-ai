@@ -7,9 +7,12 @@ __pycache__/
 venv/
 *.log
 .DS_Store
-smoke_test.py
 live_probe.py
 live_llm.py
 live_final.py
+live_rag.py
+tests/
+pytest.ini
+requirements-dev.txt
 diag_*.py
 Dockerfile.md

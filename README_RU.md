@@ -2,6 +2,8 @@
 
 # NurtureAI — Хранитель родительского спокойствия
 
+[![backend-tests](https://github.com/MATUR74/nurture-ai/actions/workflows/backend-tests.yml/badge.svg)](https://github.com/MATUR74/nurture-ai/actions/workflows/backend-tests.yml)
+
 Хранитель родительского спокойствия: голосовое интервью (3 раунда × 3 вопроса), транскрибация Whisper «на лету», эмпатичный анализ через DeepSeek (Cloud.ru), итоговый Markdown-отчёт и терапевтическая сказка.
 
 > Документы: `SPEC.md` — единое согласованное ТЗ.
@@ -76,7 +78,7 @@ uvicorn app.main:app --reload --port 8000
 > ⚠️ Для транскрибации нужен **ffmpeg** в PATH (или путь через `FFMPEG_PATH` в `.env`).
 > Без него `/api/transcribe` вернёт ошибку.
 > Для запуска Whisper (тяжёлые ML-библиотеки) см. полные зависимости в `requirements.txt`
-> (torch, transformers). В лёгком smoke-тесте сервер поднимается и без них.
+> (torch, transformers). Тестам они не нужны: Whisper в тестах не вызывается.
 
 ### Frontend (порт 3000)
 ```bash
@@ -139,9 +141,20 @@ npm run dev
 ## Тесты
 ```bash
 cd backend
-.venv\Scripts\python smoke_test.py  # Windows  |  macOS/Linux: .venv/bin/python smoke_test.py
-                                    # контракт /api/analyze (мок LLM, без сети)
+pip install -r requirements.txt -r requirements-dev.txt
+pytest
 ```
+
+22 теста, без сети и без скачивания модели: LLM замокан, Whisper не вызывается.
+
+- `/api/analyze` — обе ветки (вопросы / итоговый отчёт), нормализация настроения,
+  RAG-контекст реально доходит до LLM, `422` на неверный раунд, `502` при сбое LLM.
+- `/api/transcribe` — проверки до обращения к модели: `400` на пустое аудио, `413` на превышение лимита.
+- `openapi.json` и `/health` — контракт на месте.
+- RAG-слой — разбор тем, лексический поиск и отсечение demo-фрагментов в production.
+
+CI гоняет тот же набор на каждый пуш, затрагивающий `backend/`:
+[`.github/workflows/backend-tests.yml`](.github/workflows/backend-tests.yml).
 
 ## Лицензия
 

@@ -1,3 +1,7 @@
 # Утилиты разработки (НЕ для HF — там они не нужны)
-# Установка: pip install -r requirements-dev.txt
-huggingface_hub[cli]==1.29.0
+# Установка: pip install -r requirements.txt -r requirements-dev.txt
+huggingface_hub[cli]>=0.24,<1.0
+
+# Тесты. Запуск: cd backend && pytest
+# CI: .github/workflows/backend-tests.yml
+pytest==8.3.4
