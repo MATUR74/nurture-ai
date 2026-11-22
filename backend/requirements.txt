@@ -1,16 +1,16 @@
 # ===== Веб-фреймворк =====
 fastapi==0.115.6
 uvicorn[standard]==0.34.0
-python-multipart==0.0.20
+python-multipart==0.0.31
 pydantic==2.10.4
 pydantic-settings==2.7.1
-python-dotenv==1.0.1
+python-dotenv==1.2.2
 
 # ===== LLM (DeepSeek через Cloud.ru, OpenAI-совместимый) =====
 openai==1.59.6
 
 # ===== Whisper / аудио =====
-transformers==4.47.1
+transformers==4.53.0
 # torch CPU-only установлен отдельно (см. DEPLOY.md). Если нужен в requirements:
 #   --index-url https://download.pytorch.org/whl/cpu
 #   torch==2.13.0+cpu
