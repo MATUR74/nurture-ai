@@ -110,7 +110,7 @@ python -m venv .venv
 #   проверка: ffmpeg -version
 ```
 
-> ✅ **Уже установлено локально:** torch 2.13.0+cpu, transformers 4.47.1, numpy 1.26.4, soundfile, fastapi, uvicorn, openai. Whisper-модель скачана в кэш D (`~930 МБ`). Backend стартует, `/health` → 200.
+> ✅ **Уже установлено локально:** torch 2.13.0+cpu, transformers 4.53.0, numpy 1.26.4, soundfile, fastapi, uvicorn, openai. Whisper-модель скачана в кэш D (`~930 МБ`). Backend стартует, `/health` → 200.
 
 > 🎧 **ffmpeg** установлен **portable на несистемный диск** (например, `<несистемный диск>\tools\ffmpeg\bin\ffmpeg.exe`) и прописан в `FFMPEG_PATH` в `.env`. Приложение само добавляет его папку в PATH при старте (`main.py`), НЕ трогая системный PATH и диск C:.
 
